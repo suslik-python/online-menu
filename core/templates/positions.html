@@ -1,0 +1,103 @@
+{% extends './base.html' %}
+
+{% block title %}IT Dine - Блюда{% endblock %}
+
+{% block content %}
+<main class="menu-list">
+  <section class="section">
+    <div class="container">
+      <!-- Заголовок меню -->
+      <div class="menu-list-head">
+        <div class="menu-list-titlebox">
+          <h1 class="menu-list-title">{{ menu.name }}</h1>
+          <p class="menu-list-subtitle">
+            {{ menu.description }}
+          </p>
+        </div>
+
+        <!-- Панель фильтров -->
+        <div>
+          <form action="" method="get" class="menu-controls">
+          <label class="control">
+            <span class="control-label">Поиск по названию</span>
+            <div class="control-input">
+              <span class="control-icon" aria-hidden="true">⌕</span>
+              <input
+                class="input input-compact"
+                type="text"
+                placeholder="Например: Deploy, API, Mojito..."
+                name = "search"
+              />
+            </div>
+          </label>
+
+          <label class="control">
+            <span class="control-label">Сортировка</span>
+            <select class="input input-compact select" name="sort">
+              <option value="name_asc">По имени (А–Я)</option>
+              <option value="name_desc">По имени (Я–А)</option>
+              <option value="price_asc">По цене (сначала дешевле)</option>
+              <option value="price_desc">По цене (сначала дороже)</option>
+            </select>
+          </label>
+          <button class="nav-link nav-cta" type="submit">Применить</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Доп. панель: быстрые фильтры (опционально) -->
+      <div class="menu-quickbar">
+        <div class="menu-counter">
+          Блюд: <b>{{ positions_count }}</b>
+        </div>
+      </div>
+
+      <!-- Сетка блюд -->
+      <div class="dish-grid dish-grid-wide">
+        {% for p in positions %}
+        <article class="dish-card">
+          <div class="dish-media">
+            {% if p.image %}
+              <img src="{{ p.image.url }}" alt="Коктейль Deploy">
+            {% endif %}
+            <div class="dish-media-shape" aria-hidden="true"></div>
+          </div>
+          <div class="dish-body">
+            <h3 class="dish-title">{{ p.name }}</h3>
+            <p class="dish-desc">
+              {% for i in p.ingridients.all %}
+                {{ i.name }}.
+              {% endfor %}
+            </p>
+
+            <div class="dish-meta">
+              <span class="meta">{{ p.volume }} {{ p.volume_type }}</span>
+            </div>
+
+            <div class="dish-bottom">
+              <div class="dish-price">{{ p.price }} c</div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <!-- Пагинация (заглушка) -->
+      <div class="menu-pagination">
+        <div class="menu-pages">
+          {% for num in page_obj.paginator.page_range %}
+          <a 
+            href="?page={{ num }}" 
+            class="page {% if page_obj.number == num %}is-active{% endif %}"
+            type="button"
+            style="display: flex; justify-content: center; align-items: center;"
+          >
+            {{ num }}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
